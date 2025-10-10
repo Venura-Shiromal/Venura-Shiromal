@@ -1,16 +1,24 @@
-## Hi there 👋
+## 👋 Hi, I'm Venura Shiromal!
 
-<!--
-**Venura-Shiromal/Venura-Shiromal** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I'm an undergraduate student in Electrical Engineering at the University of Moratuwa, Sri Lanka. Driven by a deep passion for learning, I’m always chasing after new knowledge and skills—never settling for "enough."
 
-Here are some ideas to get you started:
+### 🚀 Skills & Interests
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- **Machine Learning**: Experienced in building intelligent models and solutions.
+- **Coding**: Proficient in various programming languages.
+- **Embedded Systems**: Hands-on with Arduino and ESP32.
+- **Graphic Design**: Creative designer with professional experience.
+
+### 🌟 Projects
+
+- **NASA Space Apps 2025**: My favorite project, combining innovation and space science.
+- **GPA Calculator**: Designed with an intuitive GUI for students.
+
+### 📫 Connect with Me
+
+- [LinkedIn](https://www.linkedin.com/in/venura-shiromal-697313330/)
+- [YouTube](https://www.youtube.com/@GamersArt2K20)
+
+---
+
+I’m always seeking new challenges and opportunities to grow, both in engineering and creative fields. Let’s connect!
