@@ -1,6 +1,6 @@
 ## 👋 Hi, I'm Venura Shiromal!
 
-I'm an undergraduate student in Electrical Engineering at the University of Moratuwa, Sri Lanka. Driven by a deep passion for learning, I’m always chasing after new knowledge and skills—never settling for "enough."
+I'm an undergraduate student in Electrical Engineering at the University of Moratuwa, Sri Lanka. Driven by a deep passion for learning, I’m always chasing after new knowledge and skills, never settling for "enough."
 
 ### 🚀 Skills & Interests
 
