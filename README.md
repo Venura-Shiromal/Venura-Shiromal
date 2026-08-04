@@ -1,24 +1,72 @@
-## 👋 Hi, I'm Venura Shiromal!
+<div align="center">
 
-I'm an undergraduate student in Electrical Engineering at the University of Moratuwa, Sri Lanka. Driven by a deep passion for learning, I’m always chasing after new knowledge and skills, never settling for "enough."
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=28&duration=4000&pause=1000&color=C9D1D9&center=true&vCenter=true&width=500&lines=Venura+Shiromal;Electrical+Engineering;University+of+Moratuwa" alt="Typing SVG" />
 
-### 🚀 Skills & Interests
+Electrical Engineering Undergraduate at [University of Moratuwa](https://uom.lk/)
 
-- **Machine Learning**: Experienced in building intelligent models and solutions.
-- **Coding**: Proficient in various programming languages.
-- **Embedded Systems**: Hands-on with Arduino and ESP32.
-- **Graphic Design**: Creative designer with professional experience.
+<h3 align="center">
+  <samp>
+    Driven by a deep passion for learning, <br>
+    I’m always chasing after new knowledge and skills, <br>
+    never settling for "enough."
+  </samp>
+</h3>
 
-### 🌟 Projects
+<a href="https://www.youtube.com/@GamersArt2K20"><img src="https://img.shields.io/badge/YouTube-3K+-FF0000?style=for-the-badge&logo=youtube&logoColor=white" /></a>
 
-- **NASA Space Apps 2025**: My favorite project, combining innovation and space science.
-- **GPA Calculator**: Designed with an intuitive GUI for students.
+</div>
 
-### 📫 Connect with Me
+## `> who_am_i`
 
-- [LinkedIn](https://www.linkedin.com/in/venura-shiromal-697313330/)
-- [YouTube](https://www.youtube.com/@GamersArt2K20)
+```python
+me = {
+    "name": "Venura Shiromal",
+    "title": "Undergraduate Electrical Engineer",
+    "university": "University of Moratuwa, Sri Lanka",
+    "skills": ["Engineering", "Machine Learning", "Embedded Systems", "Graphic Design"]
+}
+```
+
+## `> tech_stack`
+
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white)
+![LaTeX](https://img.shields.io/badge/latex-%23008080.svg?style=for-the-badge&logo=latex&logoColor=white)
+
+![Visual Studio 2022](https://img.shields.io/badge/Visual%20Studio-5C2D91.svg?style=for-the-badge&logo=visual-studio&logoColor=white)
+![MATLAB](https://img.shields.io/badge/MATLAB-0076A8?style=for-the-badge&logo=mathworks&logoColor=white)
+![SolidWorks](https://img.shields.io/badge/SolidWorks-FF0000?style=for-the-badge&logo=solidworks&logoColor=white)
+![Unity](https://img.shields.io/badge/Unity-000000?style=for-the-badge&logo=unity&logoColor=white)
+![Blender](https://img.shields.io/badge/blender-%23F5792A.svg?style=for-the-badge&logo=blender&logoColor=white)
+
+![Arduino](https://img.shields.io/badge/Arduino-00878F?style=for-the-badge&logo=arduino&logoColor=white)
+![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
+![Altium](https://img.shields.io/badge/Altium-ED8B00?style=for-the-badge&logo=altiumdesigner&logoColor=white)
+
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+
+![Adobe](https://img.shields.io/badge/Adobe%20Creative%20Cloud-DA1F26?style=for-the-badge&logo=adobe&logoColor=white)
+
+</div>
+
+## `> featured_projects`
+
+| Project | Tech Stack | Description |
+| :--- | :--- | :--- |
+| [**NASA Space Apps 2025**](https://github.com/Venura-Shiromal/NASA-Space-Apps-2025) | `Python` `scikit-learn` `APIs` | My favorite project - blending space science with AI innovation for a global hackathon. |
+| [**GPA Calculator**](https://github.com/Venura-Shiromal/GPA-Calculator-BetterGUI) | `C#` `VS2022` | Intuitive desktop GUI designed to help students track academic performance effortlessly. | 
+| [**Micromouse Project**](https://github.com/Venura-Shiromal/Micromouse-Competition-EE) | `C++` `Arduino` `Solidworks` `Embedded` | Micromouse built using Arduino for Inter-University Competition | 
+ 
+## `> connect`
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/venura-shiromal-697313330/)
+[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:gamersart2020@gmail.com)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/@GamersArt2K20)
+
+*I’m always seeking new challenges and opportunities to grow, both in engineering and creative fields. Let’s connect!*
 
 ---
-
-I’m always seeking new challenges and opportunities to grow, both in engineering and creative fields. Let’s connect!
