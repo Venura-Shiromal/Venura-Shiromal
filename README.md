@@ -57,7 +57,8 @@ me = {
 
 | Project | Tech Stack | Description |
 | :--- | :--- | :--- |
-| [**NASA Space Apps 2025**](https://github.com/Venura-Shiromal/NASA-Space-Apps-2025) | `Python` `scikit-learn` `APIs` | My favorite project - blending space science with AI innovation for a global hackathon. |
+| [**AI Air Mouse**](https://github.com/Venura-Shiromal/Gesture-to-Mouse) | `Computer Vision` `Python` `OpenCV` `Mediapipe` `APIs` | Using hand gestures to control your cursor. |
+| [**NASA Space Apps 2025**](https://github.com/Venura-Shiromal/NASA-Space-Apps-2025) | `Python` `scikit-learn` `APIs` | Blending space science with AI innovation for a global hackathon. |
 | [**GPA Calculator**](https://github.com/Venura-Shiromal/GPA-Calculator-BetterGUI) | `C#` `VS2022` | Intuitive desktop GUI designed to help students track academic performance effortlessly. | 
 | [**Micromouse Project**](https://github.com/Venura-Shiromal/Micromouse-Competition-EE) | `C++` `Arduino` `Solidworks` `Embedded` | Micromouse built using Arduino for Inter-University Competition | 
  
