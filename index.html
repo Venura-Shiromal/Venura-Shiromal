@@ -3,107 +3,400 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Venura Shiromal | Electrical Engineering Portfolio</title>
+  <meta name="theme-color" content="#090c10">
+  <meta name="description" content="Venura Shiromal — Electrical Engineering undergraduate at the University of Moratuwa working across PCB design, embedded systems, AI/ML, and signal processing.">
+  <title>Venura Shiromal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/global.css">
-  <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="styles/pcb.css">
 </head>
 <body>
 
-  <!-- Navigation -->
-  <header>
-    <nav>
-      <a href="index.html">VS</a>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button type="button" id="navToggle" aria-label="Toggle navigation">Menu</button>
-    </nav>
+  <!-- Top Scroll Progress Line -->
+  <div class="signal-rail" aria-hidden="true">
+    <div class="signal-rail-fill" id="signalRailFill"></div>
+  </div>
+
+  <!-- Background Signal Layer -->
+  <div class="bg-trace-field" aria-hidden="true">
+    <svg class="bg-trace-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path class="bg-pcb-trace" d="M -40 130 H 260 L 320 190 H 640 L 690 140 H 1120 L 1170 190 H 1480" />
+      <path class="bg-trace-flow" d="M -40 130 H 260 L 320 190 H 640 L 690 140 H 1120 L 1170 190 H 1480" />
+
+      <path class="bg-pcb-trace" d="M -40 270 H 180 L 230 320 H 490 L 540 270 H 890 L 950 330 H 1480" />
+      <path class="bg-trace-flow flow-gold" d="M -40 270 H 180 L 230 320 H 490 L 540 270 H 890 L 950 330 H 1480" />
+
+      <path class="bg-pcb-trace" d="M -40 540 H 340 L 395 485 H 820 L 875 540 H 1240 L 1295 485 H 1480" />
+      <path class="bg-trace-flow flow-slow" d="M -40 540 H 340 L 395 485 H 820 L 875 540 H 1240 L 1295 485 H 1480" />
+
+      <path class="bg-pcb-trace" d="M -40 690 H 210 L 260 640 H 610 L 660 690 H 1040 L 1090 640 H 1480" />
+      <path class="bg-trace-flow flow-gold flow-slow" d="M -40 690 H 210 L 260 640 H 610 L 660 690 H 1040 L 1090 640 H 1480" />
+
+      <g class="bg-vias">
+        <circle cx="260" cy="130" r="5" class="bg-via-ring" />
+        <circle cx="260" cy="130" r="1.8" class="bg-via-core" />
+
+        <circle cx="640" cy="190" r="5" class="bg-via-ring" />
+        <circle cx="640" cy="190" r="1.8" class="bg-via-core" />
+
+        <circle cx="490" cy="320" r="5" class="bg-via-ring" />
+        <circle cx="490" cy="320" r="1.8" class="bg-via-core" />
+
+        <circle cx="820" cy="485" r="5" class="bg-via-ring" />
+        <circle cx="820" cy="485" r="1.8" class="bg-via-core" />
+
+        <circle cx="610" cy="640" r="5" class="bg-via-ring" />
+        <circle cx="610" cy="640" r="1.8" class="bg-via-core" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Header -->
+  <header class="pcb-header" id="top">
+    <div class="pcb-wrap header-bar">
+      <a href="#about" class="board-brand" aria-label="Home">
+        <span class="via-badge" aria-hidden="true"></span>
+        <span>Venura Shiromal</span>
+      </a>
+
+      <nav class="pcb-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="nav-burger" id="navBurger" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main>
 
-    <!-- Hero Section -->
-    <section id="hero">
-      <p>Electrical Engineering Undergraduate</p>
-      <h1>Venura Shiromal</h1>
-      <p>Building embedded systems, hardware prototypes, and signal processing solutions.</p>
-      <a href="#projects">View Projects</a>
-      <a href="#contact">Get in Touch</a>
-    </section>
+    <!-- HERO / ABOUT -->
+    <section class="pcb-hero" id="about">
+      <div class="pcb-wrap hero-layout">
 
-    <!-- About Section -->
-    <section id="about">
-      <h2>About</h2>
-      <p>
-        Undergraduate student in the Department of Electrical Engineering at the University of Moratuwa, Sri Lanka.
-      </p>
-    </section>
+        <div class="hero-copy-col">
+          <div class="silk-callout">
+            <span class="led-beacon" aria-hidden="true"></span>
+            <span>Focus: AI/ML Integration · Embedded Systems · PCB Designing · Computer Vision</span>
+          </div>
 
-    <!-- Projects Section (Dynamic Target) -->
-    <section id="projects">
-      <h2>Featured Projects</h2>
-      <div id="projects-grid"></div>
-      <a href="projects/index.html">View All Projects →</a>
-    </section>
+          <h1 class="hero-heading">
+            <span class="line-silk">Engineering</span>
+            <span class="line-copper">Hardware &amp;</span>
+            <span class="line-gold">Intelligence</span>
+          </h1>
 
-    <!-- Skills Section -->
-    <section id="skills">
-      <h2>Technical Skills</h2>
-      <div>
-        <h3>Hardware & Embedded</h3>
-        <ul>
-          <li>ESP32 / Arduino</li>
-          <li>PCB Design & Discrete Logic</li>
-          <li>SolidWorks & 3D Printing</li>
-        </ul>
+          <p class="hero-lead">
+            <strong>Venura Shiromal</strong> · Electrical Engineering Undergraduate · University of Moratuwa
+          </p>
+
+          <p class="hero-quote">
+            "Currently learning PCB designing, circuit synthesis, and machine learning working toward building smarter, integrated hardware systems."
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn-trace-primary">
+              <span>View Projects</span>
+              <span class="btn-pulse" aria-hidden="true"></span>
+            </a>
+            <a href="#contact" class="btn-silk-ghost">
+              <span>Get in Touch</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-side-rail" aria-label="Quick highlights">
+          <div class="hero-side-item">
+            <span>University</span>
+            <strong>Moratuwa</strong>
+          </div>
+          <div class="hero-side-item">
+            <span>Degree</span>
+            <strong>Electrical Eng.</strong>
+          </div>
+          <div class="hero-side-item">
+            <span>Core Focus</span>
+            <strong>Electronics &amp; AI</strong>
+          </div>
+        </aside>
+
       </div>
-      <div>
-        <h3>Software & Simulation</h3>
-        <ul>
-          <li>C / C++ / Python</li>
-          <li>MATLAB / Simulink / LTspice</li>
-          <li>HTML / CSS / JavaScript</li>
-        </ul>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="copper-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>◆ PCB Design</span>
+        <span>◆ Embedded Systems</span>
+        <span>◆ AI / ML Integration</span>
+        <span>◆ Signal Processing</span>
+        <span>◆ Circuit Synthesis</span>
+        <span>◆ Robotics &amp; Hardware</span>
+        <span>◆ PCB Design</span>
+        <span>◆ Embedded Systems</span>
+        <span>◆ AI / ML Integration</span>
+        <span>◆ Signal Processing</span>
+        <span>◆ Circuit Synthesis</span>
+        <span>◆ Robotics &amp; Hardware</span>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <section class="pcb-section" id="skills">
+      <div class="pcb-wrap">
+        <div class="silk-box-head reveal">
+          <span class="silk-code">Tech Stack</span>
+          <h2>Tools &amp; <span class="accent-word">Technologies</span></h2>
+          <p class="section-sub">
+            The languages, frameworks, and hardware tools I work with daily.
+          </p>
+        </div>
+
+        <div class="skills-grid reveal">
+          <div class="skill-card">
+            <h3 class="skill-category">Programming Languages</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">C#</span>
+              <span class="skill-tag">C++</span>
+              <span class="skill-tag">LaTeX</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Hardware &amp; PCB Design</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Altium</span>
+              <span class="skill-tag">LTspice</span>
+              <span class="skill-tag">Proteus</span>
+              <span class="skill-tag">Falstad</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">AI &amp; Machine Learning</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">PyTorch</span>
+              <span class="skill-tag">Keras</span>
+              <span class="skill-tag">TensorFlow</span>
+              <span class="skill-tag">scikit-learn</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Embedded Systems</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Arduino</span>
+              <span class="skill-tag">ESP32</span>
+              <span class="skill-tag">STM32</span>
+              <span class="skill-tag">SolidWorks</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Signal Processing &amp; Simulation</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">MATLAB</span>
+              <span class="skill-tag">Simulink</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Dev &amp; Collaboration</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">VS Code</span>
+              <span class="skill-tag">Jupyter</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <div>
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" required>
+    <!-- PROJECTS -->
+    <section class="pcb-section" id="projects">
+      <div class="pcb-wrap">
+        <div class="silk-box-head reveal">
+          <span class="silk-code">Portfolio</span>
+          <h2>Featured <span class="accent-word">Projects</span></h2>
+          <p class="section-sub">
+            A selection of projects I've designed, built, and deployed.
+          </p>
         </div>
-        <div>
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required>
+
+        <div id="projects-grid" class="builds-grid">
+          <p class="section-sub">Loading projects...</p>
         </div>
-        <div>
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" required></textarea>
+
+        <div class="archive-link-wrap reveal">
+          <a href="projects/index.html" class="btn-silk-ghost">
+            <span>View All Projects</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <button type="submit">Send Message</button>
-      </form>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="pcb-section" id="certifications">
+      <div class="pcb-wrap">
+        <div class="silk-box-head reveal">
+          <span class="silk-code">Learning Journey</span>
+          <h2>Certificates &amp; <span class="accent-word">Courses</span></h2>
+          <p class="section-sub">
+            Continuous learning is the key to innovation. Here are some courses I've completed.
+          </p>
+        </div>
+
+        <div class="certs-grid reveal">
+          <article class="cert-card">
+            <div class="cert-header">
+              <span class="cert-category">AI/ML</span>
+              <span class="cert-status">Completed</span>
+            </div>
+            <h3 class="cert-title">Supervised Machine Learning: Regression and Classification</h3>
+            <p class="cert-issuer">DeepLearning.AI</p>
+            <p class="cert-description">
+              Developed supervised machine learning models using Python, NumPy, and scikit-learn. Implemented linear regression for prediction and logistic regression for binary classification.
+            </p>
+            <div class="cert-meta">
+              <span class="cert-date">Issued: 2025</span>
+            </div>
+            <a href="https://www.coursera.org/account/accomplishments/verify/RC9UXZXHXT87" target="_blank" rel="noopener noreferrer" class="cert-link">
+              View Certificate →
+            </a>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-header">
+              <span class="cert-category">AI/ML</span>
+              <span class="cert-status">Completed</span>
+            </div>
+            <h3 class="cert-title">Advanced Learning Algorithms</h3>
+            <p class="cert-issuer">DeepLearning.AI</p>
+            <p class="cert-description">
+              Built and trained neural networks with TensorFlow for multi-class classification, applied best practices for model generalization, and implemented decision trees, random forests, and boosted tree ensembles.
+            </p>
+            <div class="cert-meta">
+              <span class="cert-date">Issued: 2025</span>
+            </div>
+            <a href="https://www.coursera.org/account/accomplishments/verify/KI1WAWE8T4SK" target="_blank" rel="noopener noreferrer" class="cert-link">
+              View Certificate →
+            </a>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-header">
+              <span class="cert-category">AI/ML</span>
+              <span class="cert-status">Completed</span>
+            </div>
+            <h3 class="cert-title">Unsupervised Learning, Recommenders, Reinforcement Learning</h3>
+            <p class="cert-issuer">DeepLearning.AI</p>
+            <p class="cert-description">
+              Applied unsupervised learning (clustering &amp; anomaly detection), built recommender systems (collaborative filtering &amp; content-based deep learning), and developed deep reinforcement learning models.
+            </p>
+            <div class="cert-meta">
+              <span class="cert-date">Issued: 2025</span>
+            </div>
+            <a href="https://www.coursera.org/account/accomplishments/verify/1K06G6HKYJSP" target="_blank" rel="noopener noreferrer" class="cert-link">
+              View Certificate →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="pcb-section" id="contact">
+      <div class="pcb-wrap">
+        <div class="silk-box-head reveal">
+          <span class="silk-code">Get in Touch</span>
+          <h2>Let's <span class="accent-word">Connect</span></h2>
+          <p class="section-sub">
+            Have a project in mind, a question about my work, or just want to chat about hardware and AI? I'd love to hear from you.
+          </p>
+        </div>
+
+        <div class="contact-wrapper reveal">
+          <form class="contact-form" action="https://formspree.io/f/xwleewqd" method="POST">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g., John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="_replyto" placeholder="johndoe@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Your message" required></textarea>
+            </div>
+            <button type="submit" class="btn-trace-primary submit-btn">
+              <span>Send Message</span>
+              <span class="btn-pulse" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="direct-contact">
+            <p>Or reach me directly at:</p>
+            <a href="mailto:gamersart2020@gmail.com" class="email-link">gamersart2020@gmail.com</a>
+            <button type="button" class="btn-silk-ghost" id="copyCommsBtn" data-contact="gamersart2020@gmail.com">
+              <span>Copy Email</span>
+            </button>
+            <span class="comms-status" id="commsStatus" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer>
-    <p>&copy; 2026 Venura Shiromal.</p>
-    <ul>
-      <li><a href="https://github.com/Venura-Shiromal" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/venura-shiromal-697313330/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-    </ul>
+<!-- Footer -->
+  <footer class="pcb-footer">
+    <div class="pcb-wrap footer-row">
+      <div class="footer-left">
+        <span class="via-badge-sm" aria-hidden="true"></span>
+        <span>&copy; <span id="year">2026</span> Venura Shiromal. Built with passion.</span>
+      </div>
+
+      <div class="footer-socials" aria-label="Social links">
+        <a href="https://github.com/Venura-Shiromal" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="footer-icon-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.15 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.62.24 2.85.12 3.15.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+
+        <a href="https://www.linkedin.com/in/venura-shiromal-697313330/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="footer-icon-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </a>
+
+        <a href="https://www.youtube.com/@GamersArt2K20" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="footer-icon-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
   </footer>
 
-  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="scripts/projects-data.js"></script>
   <script src="scripts/app.js"></script>
-
 </body>
 </html>

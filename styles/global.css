@@ -1,33 +1,71 @@
-/* =========================================
-   1. VARIABLES & RESET
-   ========================================= */
+/* ==========================================================================
+   1. DARK SUBSTRATE, COPPER & GOLD TOKENS
+   ========================================================================== */
 :root {
-  --bg-main: #0f172a;
-  --bg-surface: #1e293b;
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --font-sans: system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --pcb-bg: #090c10;
+  --pcb-surface: #11161d;
+  --pcb-surface-alt: #171e28;
+  --pcb-grid-minor: rgba(241, 245, 249, 0.03);
+  --pcb-grid-major: rgba(242, 141, 70, 0.08);
+  --pcb-line: rgba(241, 245, 249, 0.14);
+  --pcb-line-strong: rgba(242, 141, 70, 0.42);
+
+  --copper: #d97736;
+  --copper-bright: #f28d46;
+  --copper-glow: rgba(242, 141, 70, 0.32);
+  --gold: #f5b942;
+  --gold-soft: rgba(245, 185, 66, 0.14);
+
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #a4b0be;
+  --ink-muted: #6c7886;
+
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-*, *::before, *::after {
+/* ==========================================================================
+   2. RESET, SUBSTRATE & TYPOGRAPHY BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
 body {
-  background-color: var(--bg-main);
-  color: var(--text-main);
+  margin: 0;
+  padding-top: 74px;
+  min-height: 100vh;
+  background-color: var(--pcb-bg);
+  background-image:
+    radial-gradient(var(--pcb-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--pcb-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pcb-grid-minor) 1px, transparent 1px);
+  background-size: 64px 64px, 20px 20px, 20px 20px;
+  color: var(--ink-primary);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-primary);
 }
 
 a {
@@ -35,143 +73,370 @@ a {
   text-decoration: none;
 }
 
-ul {
-  list-style: none;
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
-/* =========================================
-   2. LAYOUT UTILITIES
-   ========================================= */
-main {
-  max-width: 1000px;
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--copper-bright);
+  color: var(--pcb-bg);
+}
+
+.pcb-wrap {
+  width: 100%;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-section {
-  padding: 5rem 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-section:last-of-type {
-  border-bottom: none;
-}
-
-h2 {
-  font-size: 1.75rem;
-  margin-bottom: 1.5rem;
-  color: var(--text-main);
-}
-
-/* =========================================
-   3. NAVIGATION BAR
-   ========================================= */
-header {
-  position: sticky;
+/* ==========================================================================
+   3. TOP PROGRESS TRACE
+   ========================================================================== */
+.signal-rail {
+  position: fixed;
   top: 0;
-  z-index: 1000;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-subtle);
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  z-index: 110;
+  pointer-events: none;
 }
 
-nav {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
+.signal-rail-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--copper), var(--copper-bright), var(--gold));
+  box-shadow: 0 0 10px var(--copper-glow);
+  transition: width 0.1s linear;
+}
+
+/* ==========================================================================
+   4. HEADER & NAVIGATION
+   ========================================================================== */
+
+.pcb-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(15, 20, 27, 0.58);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.header-bar {
+  min-height: 74px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
   position: relative;
 }
 
-nav > a {
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--accent);
+.board-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-nav ul {
+.via-badge {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid var(--copper-bright);
+  box-shadow:
+    inset 0 0 0 2px var(--pcb-bg),
+    0 0 10px var(--copper-glow);
+  animation: viaPulse 3s ease-in-out infinite;
+}
+
+.pcb-nav {
   display: flex;
-  gap: 1.75rem;
+  align-items: center;
+  gap: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
 }
 
-nav ul a {
-  font-size: 0.9rem;
-  color: var(--text-muted);
+.pcb-nav a {
+  position: relative;
+  padding: 0.25rem 0;
   transition: color 0.2s ease;
 }
 
-nav ul a:hover {
-  color: var(--text-main);
+.pcb-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--copper-bright);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-snap);
 }
 
-#navToggle {
+.pcb-nav a:hover,
+.pcb-nav a.is-active {
+  color: var(--ink-primary);
+}
+
+.pcb-nav a:hover::after,
+.pcb-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-burger {
   display: none;
-  background: transparent;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-main);
-  padding: 0.4rem 0.75rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-}
-
-/* =========================================
-   4. FOOTER
-   ========================================= */
-footer {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem;
-  display: flex;
+  flex-direction: column;
   justify-content: space-between;
+  width: 26px;
+  height: 18px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.nav-burger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--ink-primary);
+  border-radius: 2px;
+  transition: transform 0.25s var(--ease-snap), opacity 0.2s ease;
+}
+
+.nav-burger.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav-burger.active span:nth-child(2) {
+  opacity: 0;
+}
+.nav-burger.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   5. BUTTONS, SECTION HEADERS & SCROLL REVEAL
+   ========================================================================== */
+.btn-trace-primary {
+  display: inline-flex;
   align-items: center;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  border-top: 1px solid var(--border-subtle);
+  gap: 0.65rem;
+  padding: 0.82rem 1.4rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--copper-bright), var(--copper));
+  color: #090c10;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 22px -6px var(--copper-glow);
+  transition: transform 0.22s var(--ease-snap), box-shadow 0.25s ease, filter 0.2s ease;
 }
 
-footer ul {
+.btn-trace-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.btn-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1px solid #090c10;
+}
+
+.btn-silk-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.3rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid var(--pcb-line);
+  transition: transform 0.22s var(--ease-snap), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-silk-ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--copper-bright);
+  background: rgba(217, 119, 54, 0.1);
+}
+
+.pcb-section {
+  padding: 5.5rem 0;
+  border-top: 1px dashed var(--pcb-line);
+}
+
+.silk-box-head {
+  margin-bottom: 2.5rem;
+  max-width: 720px;
+}
+
+.silk-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--copper-bright);
+  background: rgba(217, 119, 54, 0.12);
+  border: 1px solid rgba(242, 141, 70, 0.35);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.75rem;
+}
+
+.silk-box-head h2 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.65rem;
+}
+
+.accent-word {
+  color: var(--copper-bright);
+}
+
+.section-sub {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.98rem;
+}
+
+.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s var(--ease-snap), transform 0.65s var(--ease-snap);
+}
+
+.js-motion .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes viaPulse {
+  0%, 100% { box-shadow: inset 0 0 0 2px var(--pcb-bg), 0 0 8px var(--copper-glow); }
+  50% { box-shadow: inset 0 0 0 2px var(--pcb-bg), 0 0 16px rgba(242, 141, 70, 0.65); }
+}
+
+/* ==========================================================================
+   6. FOOTER & MOBILE RESPONSIVENESS
+   ========================================================================== */
+.pcb-footer {
+  border-top: 1px solid var(--pcb-line);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 2rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+.footer-row {
   display: flex;
-  gap: 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
-footer a:hover {
-  color: var(--accent);
+.footer-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
-/* =========================================
-   5. MOBILE RESPONSIVENESS
-   ========================================= */
-@media (max-width: 768px) {
-  #navToggle {
-    display: block;
+.via-badge-sm {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--copper-bright);
+  display: inline-block;
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-nav a:hover {
+  color: var(--copper-bright);
+}
+
+@media (max-width: 900px) {
+  .nav-burger {
+    display: flex;
   }
 
-  nav ul {
+  .pcb-nav {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     width: 100%;
-    background-color: var(--bg-surface);
     flex-direction: column;
-    align-items: center;
-    padding: 1.5rem 0;
-    gap: 1.25rem;
-    border-bottom: 1px solid var(--border-subtle);
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--pcb-surface-alt);
+    border-bottom: 1px solid var(--pcb-line-strong);
   }
 
-  nav ul.active {
+  .pcb-nav.active {
     display: flex;
   }
+}
 
-  footer {
-    flex-direction: column;
-    gap: 1rem;
-    text-align: center;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js-motion .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
