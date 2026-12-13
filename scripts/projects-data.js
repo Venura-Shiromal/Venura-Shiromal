@@ -13,12 +13,24 @@ const PROJECTS_DATA = [
     linkLabel: 'View on GitHub'
   },
   {
+    id: 'gpu-repair',
+    code: 'HW-02 · COMPUTER HARDWARE',
+    title: 'Repairing a dead GPU',
+    category: 'pcb',
+    featured: true,
+    featuredOrder: 3,
+    summary: 'Repairing a dead GPU by identifying and replacing faulty components.',
+    tags: ['Nvidia','GPU','Repair','Hardware'],
+    image: '/media/projects/gpu-repair.jpg',
+    link: 'https://github.com/Venura-Shiromal/Repairing-a-GPU',
+    linkLabel: 'View on GitHub'
+  },
+  {
     id: 'encoderless-micromouse',
     code: 'ROB-01 · AUTONOMOUS MAZE',
     title: 'Encoderless Micromouse Robot',
     category: 'robotics',
-    featured: true,
-    featuredOrder: 3,
+    featured: false,
     summary: 'Autonomous maze-solving robot using Arduino Uno, dual 3.7V Li-ion cells, HW-095 driver, LM2596 buck converter, three ultrasonic sensors, IR goal floor detection, and wall-centering state logic without wheel encoders.',
     tags: ['Arduino Uno', 'Ultrasonic & IR', 'State Machine', 'SolidWorks'],
     image: '/media/projects/micromouse.jpg',
