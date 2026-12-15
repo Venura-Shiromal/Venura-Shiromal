@@ -74,6 +74,6 @@ me = {
 [![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:gamersart2020@gmail.com)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/@GamersArt2K20)
 
-*I’m always seeking new challenges and opportunities to grow, both in engineering and creative fields. Let’s connect!*
+*I’m always seeking new challenges and opportunities to grow. Let’s connect!*
 
 ---
