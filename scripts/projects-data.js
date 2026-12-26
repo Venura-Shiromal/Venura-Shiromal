@@ -13,6 +13,19 @@ const PROJECTS_DATA = [
     linkLabel: 'View on GitHub'
   },
   {
+    id: 'emf-reader',
+    code: 'HW-02 · MAGNETIC FIELDS',
+    title: 'EMF Reader',
+    category: 'pcb',
+    featured: true,
+    featuredOrder: 2,
+    summary: 'Microcontroller-free, K2-style magnetic flux density (B-field) meter built from scratch to detect and indicate ambient alternating magnetic fields using pure analog/hardware stages.',
+    tags: ['No Microcontroller', 'Hardware', 'B-Field Sensing', 'Electromagnetism'],
+    image: '/media/projects/emf.jpg',
+    link: 'https://github.com/Venura-Shiromal/EMF-Reader',
+    linkLabel: 'View on GitHub'
+  },
+    {
     id: 'gpu-repair',
     code: 'HW-02 · COMPUTER HARDWARE',
     title: 'Repairing a dead GPU',
@@ -42,8 +55,7 @@ const PROJECTS_DATA = [
     code: 'ML-02 · COMPUTER VISION & AI',
     title: 'AI Air Mouse',
     category: 'vision-xr',
-    featured: true,
-    featuredOrder: 2,
+    featured: false,
     summary: 'Computer vision and AI-driven air mouse and gesture-to-mouse control system.',
     tags: ['Python', 'OpenCV', 'Mediapipe', 'Gesture Control'],
     image: '/media/projects/AI-Air-Mouse.png',
