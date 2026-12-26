@@ -61,11 +61,12 @@ me = {
 | Project | Tech Stack | Description |
 | :--- | :--- | :--- |
 | [**Advanced Light Intensity Indicator (ALII)**](https://github.com/Venura-Shiromal/Advanced-Light-Intensity-Indicator) | `Analog` `Discrete Logic` `LDR` `7-Segment` `Hardware` | Microcontroller-free analog and discrete-digital hardware module that filters, stabilizes, and averages LDR ambient light data on seven-segment displays ([full docs](https://github.com/Venura-Shiromal/Advanced-Light-Intensity-Indicator/blob/main/Documents/Documentation.pdf)). |
+| [**EMF Reader**](https://github.com/Venura-Shiromal/EMF-Reader) | `No Microcontroller` `Hardware` `B-Field` `Electromagnetism` | Microcontroller-free K2-style magnetic flux density (B-field) meter built from scratch to sense and indicate ambient alternating magnetic fields. |
+| [**GPU Repair (GTX 1060 3GB)**](https://github.com/Venura-Shiromal) | `SMD Soldering` `Board Diagnostics` `VRM` `Hardware` | Component-level repair log for a dead GTX 1060 3GB Windforce OC, isolating a blown `F3` 10A fuse and shorted `AON6414A` VRM MOSFET. |
 | [**AI Air Mouse**](https://github.com/Venura-Shiromal/Gesture-to-Mouse) | `Computer Vision` `Python` `OpenCV` `Mediapipe` `APIs` | Using hand gestures to control your cursor. |
 | [**3D Mouse Project**](https://github.com/Venura-Shiromal/3D-Mouse-Project) | `ESP32-S3` `MPU-6500` `Three.js` `Embedded` `Wi-Fi` | Experimental 3D hand/mouse prototype streaming live roll, pitch, and yaw from an MPU-6500 IMU and finger GPIOs to a browser Three.js visualizer. |
 | [**NASA Space Apps 2025**](https://github.com/Venura-Shiromal/NASA-Space-Apps-2025) | `Python` `scikit-learn` `APIs` | Blending space science with AI innovation for a global hackathon. |
 | [**Micromouse Project**](https://github.com/Venura-Shiromal/Micromouse-Competition-EE) | `C++` `Arduino` `Solidworks` `Embedded` | Micromouse built using Arduino for Inter-University Competition |
-| [**GPA Calculator**](https://github.com/Venura-Shiromal/GPA-Calculator-BetterGUI) | `C#` `VS2022` | Intuitive desktop GUI designed to help students track academic performance effortlessly. |
 
 ## `> connect`
 
@@ -75,5 +76,3 @@ me = {
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/@GamersArt2K20)
 
 *I’m always seeking new challenges and opportunities to grow. Let’s connect!*
-
----
