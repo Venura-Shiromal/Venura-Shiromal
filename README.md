@@ -60,6 +60,7 @@ me = {
 
 | Project | Tech Stack | Description |
 | :--- | :--- | :--- |
+| [**DIY VR Headset (SteamVR supported)**](https://github.com/Venura-Shiromal/DIY-VR-Headset) | `VR` `HCI` `CV` `OpenVR` | Custom webcam + AprilTag head-tracking setup bridged over UDP to a C++ SteamVR driver (`driver_apriltag_tracker.dll`) with One-Euro filtering for seated controller play. |
 | [**Advanced Light Intensity Indicator (ALII)**](https://github.com/Venura-Shiromal/Advanced-Light-Intensity-Indicator) | `Analog` `Discrete Logic` `LDR` `7-Segment` `Hardware` | Microcontroller-free analog and discrete-digital hardware module that filters, stabilizes, and averages LDR ambient light data on seven-segment displays ([full docs](https://github.com/Venura-Shiromal/Advanced-Light-Intensity-Indicator/blob/main/Documents/Documentation.pdf)). |
 | [**EMF Reader**](https://github.com/Venura-Shiromal/EMF-Reader) | `No Microcontroller` `Hardware` `B-Field` `Electromagnetism` | Microcontroller-free K2-style magnetic flux density (B-field) meter built from scratch to sense and indicate ambient alternating magnetic fields. |
 | [**GPU Repair (GTX 1060 3GB)**](https://github.com/Venura-Shiromal) | `SMD Soldering` `Board Diagnostics` `VRM` `Hardware` | Component-level repair log for a dead GTX 1060 3GB Windforce OC, isolating a blown `F3` 10A fuse and shorted `AON6414A` VRM MOSFET. |
