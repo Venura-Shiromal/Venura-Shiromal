@@ -245,19 +245,111 @@ main,
 }
 
 .skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  padding: 0.28rem 0.6rem;
+  padding: 0.28rem 0.62rem;
   border-radius: var(--radius-sm);
   background: var(--pcb-surface-alt);
   border: 1px solid var(--pcb-line);
   color: var(--ink-secondary);
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-snap), background-color 0.2s ease;
+}
+
+.skill-tag .tech-label {
+  color: inherit;
 }
 
 .skill-card:hover .skill-tag {
   border-color: rgba(242, 141, 70, 0.35);
   color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   3b. SKILL TAG ICONS — monochrome mask-image + inline SVG fallback
+   ========================================================================== */
+
+/* Icon container: Simple Icons CDN mask on masked pills.
+   background shows through the mask shape, so the pill's icon is a crisp
+   monochrome glyph in --tech-icon-muted by default. */
+.tech-icon {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  flex-shrink: 0;
+  mask-image: var(--mask-url);
+  -webkit-mask-image: var(--mask-url);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+  background: var(--tech-icon-muted);
+  transition: background 0.25s ease, filter 0.25s ease, -webkit-filter 0.25s ease;
+}
+
+/* Hover / focus-visible: pill lifts, border tints copper, icon lights up
+   brushed copper with a subtle gold glow. */
+.skill-tag:hover,
+.skill-tag:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--tech-copper-tint);
+  box-shadow: 0 0 0 1px var(--tech-copper-tint);
+  background-color: rgba(224, 122, 61, 0.08);
+}
+
+.skill-tag:hover .tech-icon,
+.skill-tag:focus-visible .tech-icon {
+  background: var(--tech-copper);
+  filter: drop-shadow(0 0 6px var(--tech-gold-glow));
+  -webkit-filter: drop-shadow(0 0 6px var(--tech-gold-glow));
+}
+
+/* Inline SVG icons (LTspice, Proteus, Falstad, Simulink): explicitly
+   override any mask/background rules so they never render a solid box. */
+.tech-icon--svg,
+.tech-icon--svg * {
+  background: none !important;
+  mask: none !important;
+  -webkit-mask: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+.tech-icon--svg svg {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  flex-shrink: 0;
+  display: block;
+  stroke: var(--tech-icon-muted);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.25s ease, filter 0.25s ease, -webkit-filter 0.25s ease;
+}
+
+.skill-tag:hover .tech-icon--svg svg,
+.skill-tag:focus-visible .tech-icon--svg svg {
+  stroke: var(--tech-copper);
+  filter: drop-shadow(0 0 6px var(--tech-gold-glow));
+  -webkit-filter: drop-shadow(0 0 6px var(--tech-gold-glow));
+}
+
+/* Reduced motion: honor system preference — no lifting, no transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .skill-tag:hover,
+  .skill-tag:focus-visible {
+    transform: none;
+  }
+  .skill-tag,
+  .tech-icon,
+  .tech-icon--svg svg {
+    transition: none !important;
+  }
 }
 
 /* ==========================================================================
