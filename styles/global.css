@@ -30,6 +30,8 @@
   --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
+  --header-height: 74px;
+
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -52,7 +54,7 @@ html {
 
 body {
   margin: 0;
-  padding-top: 74px;
+  padding-top: 84px;
   min-height: 100vh;
   background-color: var(--pcb-bg);
   background-image:
@@ -305,7 +307,6 @@ img {
 
 .pcb-section {
   padding: 5.5rem 0;
-  border-top: 1px dashed var(--pcb-line);
 }
 
 .silk-box-head {
