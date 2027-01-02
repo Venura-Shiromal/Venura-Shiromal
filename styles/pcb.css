@@ -293,7 +293,7 @@ main,
   animation: heroEntrance 0.95s var(--ease-snap) 0.1s both;
 }
 
-.hero-tagline {
+.hero-focus-list {
   margin: 0;
   font-size: clamp(0.85rem, 1.2vw, 1rem);
   letter-spacing: 0.16em;
@@ -302,6 +302,16 @@ main,
   font-weight: 600;
   color: var(--ink-muted);
   animation: heroEntrance 0.95s var(--ease-snap) 0.25s both;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-focus-list span:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.65rem;
+  margin-right: 0.4rem;
+  color: rgba(224, 122, 61, 0.75);
 }
 
 /* Subtle centered divider above the CTA row */
@@ -410,7 +420,7 @@ main,
   }
 
   /* Four focus items as a centered wrapping flex row so "VISION" never orphans. */
-  .hero-tagline {
+  .hero-focus-list {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -421,8 +431,15 @@ main,
     margin: 0;
   }
 
-  .focus-item {
+  .hero-focus-list .focus-item {
     white-space: nowrap;
+  }
+
+  /* Hide the separator dot after the 2nd item so the row wraps cleanly as:
+     "Embedded Systems · PCB Design" / "AI/ML · Computer Vision"
+     with no orphaned dot at a line break. */
+  .hero-focus-list span:nth-child(2)::after {
+    content: none;
   }
 
   /* CTA buttons on mobile */
