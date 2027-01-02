@@ -376,6 +376,70 @@ main,
   .fiducial { display: none; }
 }
 
+/* Mobile hero (<= 640px) — glass card, typography, focus items & CTA buttons */
+@media (max-width: 640px) {
+  .hero-layout {
+    padding: 0;
+  }
+
+  .hero-panel {
+    width: calc(100% - 1.25rem);
+    max-width: 420px;
+    padding: 1.35rem 1rem 1.4rem;
+    border-radius: 14px;
+    margin-inline: auto;
+  }
+
+  /* Keep fiducials and the in-card via ring off the compact card so they never
+     collide with the subtitle. Frosted glass, edge highlights & blur stay intact. */
+  .fiducial,
+  .hero-wordmark::before {
+    display: none;
+  }
+
+  .hero-wordmark {
+    font-size: clamp(1.5rem, 6.8vw, 2.05rem);
+    letter-spacing: 0.03em;
+    line-height: 1.08;
+    white-space: nowrap;
+    gap: 0.3rem;
+  }
+
+  .hero-subtitle {
+    margin: 0;
+  }
+
+  /* Four focus items as a centered wrapping flex row so "VISION" never orphans. */
+  .hero-tagline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 0.65rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .focus-item {
+    white-space: nowrap;
+  }
+
+  /* CTA buttons on mobile */
+  .hero-cta-row {
+    gap: 0.6rem;
+  }
+
+  .btn-trace-primary {
+    flex: 1 1 100%;
+  }
+
+  .btn-silk-ghost {
+    flex: 1 1 calc(50% - 0.3rem);
+    min-height: 44px;
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .hero-wordmark,
